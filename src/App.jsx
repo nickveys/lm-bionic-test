@@ -82,7 +82,7 @@ export default function App() {
   return (
     <main className="app">
       <header className="header">
-        <p className="eyebrow">// SYS.TODO :: SECTOR_7 :: NODE 24.24.0</p>
+        <p className="eyebrow">// SYS.TODO :: SECTOR_7</p>
         <h1>
           NEON<span className="slash">//</span>TASKS
         </h1>
@@ -198,7 +198,7 @@ export default function App() {
                   </form>
                 ) : (
                   <>
-                    <span className="todo-text" onDoubleClick={() => startEdit(todo)} title="Double-click to edit">
+                    <span className="todo-text" onDoubleClick={() => startEdit(todo)}>
                       {todo.text}
                     </span>
                     <span className="todo-actions">
@@ -218,8 +218,7 @@ export default function App() {
       </section>
 
       <footer className="footer">
-        <p>⚠ NO PERSISTENCE — state lives only in memory. Refresh and the grid resets.</p>
-        <p>Double-click a task (or hit ✎) to edit it.</p>
+        <p>⚠ NO PERSISTENCE — state lives only in memory.</p>
       </footer>
     </main>
   )
