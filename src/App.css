@@ -50,19 +50,24 @@
 .hub__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1.5rem;
+  gap: 2.5rem;
   width: min(62rem, 100%);
 }
 
 .app-card {
+  overflow: visible;
+  background: linear-gradient(160deg, rgba(34, 211, 238, 0.07), transparent 45%), var(--panel);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 8px;
+}
+
+.app-card__inner {
   position: relative;
+  z-index: 2;
   display: grid;
   gap: 1rem;
   justify-items: center;
   padding: 2rem 1.75rem 2.25rem;
-  background: linear-gradient(160deg, rgba(34, 211, 238, 0.07), transparent 45%), var(--panel);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 1.4rem 100%, 0 calc(100% - 1.4rem));
 }
 
 .app-card--magenta {
@@ -99,10 +104,7 @@
   color: var(--muted);
 }
 
-/* Electric effect: animated plasma outline + flickering glow, CSS only. */
-.electric {
-  position: relative;
-  isolation: isolate;
+.app-card__button {
   display: inline-block;
   padding: 0.9rem 2rem;
   font-family: 'Orbitron', sans-serif;
@@ -112,115 +114,18 @@
   text-decoration: none;
   color: var(--bg);
   background: var(--ink);
-  clip-path: polygon(0.7rem 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
-  animation: electric-flicker 2.6s linear infinite;
+  border-radius: 4px;
+  transition: filter 160ms ease;
 }
 
-.electric::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  z-index: -1;
-  background: linear-gradient(
-    100deg,
-    var(--cyan),
-    var(--magenta),
-    var(--yellow),
-    var(--magenta),
-    var(--cyan)
-  );
-  background-size: 300% 100%;
-  clip-path: polygon(0.7rem 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
-  animation: electric-flow 1.8s linear infinite;
-}
-
-.electric::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  background-size: 250% 100%;
-  clip-path: polygon(0.7rem 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
-  animation: electric-sweep 2.2s ease-in-out infinite;
-  opacity: 0.35;
-}
-
-.electric:hover,
-.electric:focus-visible {
+.app-card__button:hover,
+.app-card__button:focus-visible {
   filter: brightness(1.12) saturate(1.2);
 }
 
-.electric:focus-visible {
+.app-card__button:focus-visible {
   outline: 2px dashed var(--yellow);
   outline-offset: 4px;
-}
-
-@keyframes electric-flow {
-  to {
-    background-position: 300% 0;
-  }
-}
-
-@keyframes electric-sweep {
-  0%,
-  20% {
-    background-position: 120% 0;
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  80%,
-  100% {
-    background-position: -120% 0;
-    opacity: 0;
-  }
-}
-
-@keyframes electric-flicker {
-  0%,
-  100% {
-    box-shadow:
-      0 0 14px rgba(34, 211, 238, 0.75),
-      0 0 38px rgba(240, 171, 252, 0.45);
-  }
-  7% {
-    box-shadow:
-      0 0 6px rgba(34, 211, 238, 0.4),
-      0 0 16px rgba(240, 171, 252, 0.2);
-  }
-  9% {
-    box-shadow:
-      0 0 22px rgba(34, 211, 238, 0.95),
-      0 0 60px rgba(240, 171, 252, 0.6);
-  }
-  42% {
-    box-shadow:
-      0 0 12px rgba(34, 211, 238, 0.65),
-      0 0 32px rgba(240, 171, 252, 0.4);
-  }
-  44% {
-    box-shadow: 0 0 4px rgba(34, 211, 238, 0.3);
-  }
-  46% {
-    box-shadow:
-      0 0 26px rgba(34, 211, 238, 1),
-      0 0 70px rgba(240, 171, 252, 0.7);
-  }
-  78% {
-    box-shadow:
-      0 0 10px rgba(34, 211, 238, 0.55),
-      0 0 26px rgba(240, 171, 252, 0.35);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .electric,
-  .electric::before,
-  .electric::after {
-    animation: none;
-  }
 }
 
 .hub__footer {

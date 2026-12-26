@@ -1,3 +1,4 @@
+import ElectricBorder from './components/ElectricBorder.jsx'
 import './App.css'
 
 const APPS = [
@@ -32,14 +33,26 @@ export default function App() {
 
       <section className="hub__grid" aria-label="Applications">
         {APPS.map((app) => (
-          <article key={app.slug} className={`app-card app-card--${app.accent}`}>
-            <p className="app-card__tag">{app.tag}</p>
-            <h2 className="app-card__name">{app.name}</h2>
-            <p className="app-card__description">{app.description}</p>
-            <a className="app-card__button electric" href={`./${app.slug}/`}>
-              ENTER {app.name}
-            </a>
-          </article>
+          <ElectricBorder
+            key={app.slug}
+            className={`app-card app-card--${app.accent}`}
+            color={app.accent === 'cyan' ? '#22d3ee' : '#f0abfc'}
+            glowColor={app.accent === 'cyan' ? '#7df9ff' : '#f9a8d4'}
+            borderRadius={8}
+            thickness={2}
+            strands={3}
+            arcs={1}
+            flicker={0.5}
+          >
+            <div className="app-card__inner">
+              <p className="app-card__tag">{app.tag}</p>
+              <h2 className="app-card__name">{app.name}</h2>
+              <p className="app-card__description">{app.description}</p>
+              <a className="app-card__button" href={`./${app.slug}/`}>
+                ENTER {app.name}
+              </a>
+            </div>
+          </ElectricBorder>
         ))}
       </section>
 
