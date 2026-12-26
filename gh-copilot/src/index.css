@@ -1,0 +1,34 @@
+:root {
+  --bg: #070812;
+  --panel: #0d1022;
+  --panel-edge: #232a4d;
+  --ink: #d9f7ff;
+  --muted: #7e8bb3;
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+  --green: #4ade80;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  font-family: 'Share Tech Mono', ui-monospace, monospace;
+  color: var(--ink);
+  background:
+    radial-gradient(48rem 26rem at 50% -12%, rgba(34, 211, 238, 0.13), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 112%, rgba(244, 114, 182, 0.11), transparent 60%),
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
