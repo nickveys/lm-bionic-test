@@ -24,10 +24,6 @@ subpath), and lockfile.
 
 ## Development
 
-Node is pinned once, at the repo root, via mise (`.mise/config.toml`, Node
-24.24.0) and shared by all three apps — there are no per-app mise files.
-With mise installed, run from any app directory:
-
 ```sh
 cd lm-studio   # or gh-copilot, or the repo root for the landing page
 npm ci
@@ -35,10 +31,3 @@ npm run dev    # local dev server
 npm run build  # production build into dist/
 npm run lint   # oxlint
 ```
-
-## Deployment
-
-Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-it builds the landing page, `lm-studio/`, and `gh-copilot/`, assembles them
-into a single Pages artifact (`dist/`, `dist/lm-studio/`, `dist/gh-copilot/`),
-and deploys via `actions/deploy-pages`.
